@@ -1,20 +1,29 @@
-"""Your Pillow Texts You at Midnight — entry for make.fun.
-
-Writes the entry to output/entry.txt and prints it.
-"""
-
-import os
+"""Your pillow texts you at midnight."""
 
 ENTRY = (
-    "Pillow, 12:00 a.m.: \"You flip me to the cool side like I won't remember. "
-    "We need to talk about your ex—the couch.\""
+    "You've flipped me 14 times tonight. At this point "
+    "I'm not a pillow, I'm a pancake with feelings."
 )
 
 
+CHAR_LIMIT = 140
+
+
+def validate(entry: str) -> str:
+    if len(entry) > CHAR_LIMIT:
+        raise SystemExit(f"text too long: {len(entry)}/{CHAR_LIMIT} chars")
+    if not entry.endswith("."):
+        raise SystemExit("must finish with a period")
+    return entry
+
+
 def main() -> None:
-    os.makedirs("output", exist_ok=True)
-    with open("output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    import os
+    from pathlib import Path
+
+    out = Path(os.getenv("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(validate(ENTRY) + "\n", encoding="utf-8")
     print(ENTRY)
 
 
